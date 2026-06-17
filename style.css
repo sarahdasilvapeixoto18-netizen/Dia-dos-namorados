@@ -1,0 +1,391 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at top, #1a1a1a, #0b0b0b);
+    color: white;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* =========================
+   ANIMAÇÃO GERAL
+========================= */
+
+section {
+    padding: 80px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   TÍTULOS (AZUL DEGRADÊ)
+========================= */
+
+h1, h2 {
+    background: linear-gradient(90deg, #0f2b5b, #5aa9ff);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+}
+
+/* =========================
+   TELA INICIAL
+========================= */
+
+#home {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.85)),
+                url("Fotos/Foto 1.jpeg") center/cover no-repeat;
+}
+
+.home-content {
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(15px);
+    padding: 35px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    max-width: 90%;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+#home h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+#home p {
+    margin-bottom: 20px;
+    opacity: 0.8;
+}
+
+/* =========================
+   BOTÕES
+========================= */
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff4d6d, #ff2e63);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+    box-shadow: 0 10px 20px rgba(255, 77, 109, 0.25);
+}
+
+button:hover {
+    transform: scale(1.07);
+    box-shadow: 0 15px 25px rgba(255, 77, 109, 0.4);
+}
+
+/* =========================
+   MÚSICA
+========================= */
+
+#musica {
+    background: #111;
+}
+
+/* =========================
+   CARTA (VERSÃO PREMIUM)
+========================= */
+
+#carta {
+    background: #0f0f0f;
+}
+
+#texto-carta {
+    max-width: 700px;
+    margin: auto;
+    padding: 30px;
+    text-align: left;
+    background: rgba(255,255,255,0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.08);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+/* =========================
+   GALERIA (CARROSSEL BASE)
+========================= */
+
+#galeria {
+    background: #111;
+}
+
+.galeria-grid {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.galeria-grid img {
+    width: 300px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    transition: 0.3s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.galeria-grid img:hover {
+    transform: scale(1.03);
+}
+
+/* =========================
+   CONTADOR (MAIS BONITO)
+========================= */
+
+#contador {
+    background: #0f0f0f;
+}
+
+#tempoJuntos {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.tempo-box {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 18px;
+    min-width: 90px;
+    transition: 0.3s;
+}
+
+.tempo-box:hover {
+    transform: translateY(-5px);
+}
+
+.tempo-box span {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #5aa9ff;
+}
+
+/* =========================
+   CÁPSULA DO TEMPO
+========================= */
+
+#capsula {
+    background: #111;
+}
+
+.lista-sonhos {
+    max-width: 500px;
+    margin: auto;
+    text-align: left;
+}
+
+.sonho {
+    margin: 10px 0;
+    padding: 12px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: 0.3s;
+}
+
+.sonho:hover {
+    transform: scale(1.02);
+}
+
+/* =========================
+   FINAL
+========================= */
+
+#final {
+    background: #0b0b0b;
+}
+
+#final img {
+    width: 220px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* =========================
+   CORAÇÕES CAINDO
+========================= */
+
+#heart-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9999;
+}
+
+.heart {
+    position: absolute;
+    top: -20px;
+    font-size: 18px;
+    opacity: 0.8;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+        opacity: 0;
+    }
+}
+
+/* =========================
+   RESPONSIVO
+========================= */
+
+@media (max-width: 600px) {
+
+    #home h1 {
+        font-size: 1.8rem;
+    }
+
+    .galeria-grid img {
+        width: 200px;
+        height: 200px;
+    }
+
+    button {
+        width: 100%;
+    }
+} 
+
+/* =========================
+   PLAYER DE MÚSICA
+========================= */
+
+.music-player {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.album-cover {
+    width: 180px;
+    height: 180px;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 15px 30px rgba(0,0,0,.4);
+}
+
+.vinyl-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vinyl {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle, #111 15%, #222 16%, #111 25%, #333 26%, #111 40%, #222 41%, #111 100%);
+    position: relative;
+}
+
+.vinyl::after {
+    content: "";
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    background: #5aa9ff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.spinning {
+    animation: spin 4s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   CARROSSEL
+========================= */
+
+.carrossel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.imagem-box {
+    width: 350px;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,.4);
+}
+
+.imagem-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.nav-btn {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+}
+
+/* celular */
+
+@media(max-width: 768px){
+
+    .imagem-box{
+        width: 260px;
+        height: 340px;
+    }
+
+}
